@@ -1,0 +1,19 @@
+---
+description: Locked stack and guardrails for Signal Lab
+alwaysApply: true
+---
+
+# Signal Lab stack (do not swap)
+
+- **Web**: Next.js App Router, Tailwind, shadcn-style UI primitives, TanStack Query, React Hook Form + Zod.
+- **API**: NestJS, Prisma, PostgreSQL.
+- **Observability**: Sentry (`@sentry/node` init + `captureException`), Prometheus (`prom-client` + `/metrics`), Loki via Promtail scraping Docker logs, Grafana provisioned under `infra/grafana/provisioning/`.
+- **Infra**: Docker Compose only; do not replace with k8s/PM2 unless explicitly requested.
+
+Conventions:
+
+- API routes live on Nest under `apps/api/src` with path prefix `api/` in controllers (e.g. `api/scenarios`).
+- Prisma schema and migrations live in `apps/api/prisma/`.
+- Frontend calls `NEXT_PUBLIC_API_URL` (browser → host ports).
+
+When adding scenarios: persist a `ScenarioRun`, bump metrics, emit structured logs with `runId`, and update Grafana dashboard if the signal should be visible there.

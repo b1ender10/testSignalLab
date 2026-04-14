@@ -1,0 +1,12 @@
+---
+description: NestJS + Prisma patterns for apps/api
+globs: apps/api/**/*.ts
+alwaysApply: false
+---
+
+# apps/api conventions
+
+- Use modules per domain (`scenario`, `metrics`, `prisma`). Export shared infra (`MetricsService`) from its module and import where needed.
+- DTOs use `class-validator` / `class-transformer`; keep scenario names in a single const array shared with docs/UI.
+- Never throw unhandled errors from scenario handlers — record status in DB, capture Sentry for real failures, return the run row.
+- Logging: use `Logger` with object payloads so JSON lines reach Loki (`runId`, `scenario`, `service`).

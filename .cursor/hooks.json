@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/warn-compose-down.sh",
+        "matcher": "docker compose down|docker-compose down"
+      }
+    ]
+  }
+}
